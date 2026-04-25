@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toboria Ltd — AI Consultancy &amp; Research</title>
+    <meta name="description" content="Toboria Ltd is a UK-based AI consultancy and research company, specialising in software engineering.">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #020617;
+            --navy-light: #0b1128;
+            --navy-mid: #162044;
+            --teal: #3b82f6;
+            --teal-dark: #2563eb;
+            --teal-glow: rgba(59, 130, 246, 0.15);
+            --teal-bright: #60a5fa;
+            --cyan: #06b6d4;
+            --white: #ffffff;
+            --grey-light: #e0e8f0;
+            --grey-mid: #94a3b8;
+            --grey-dark: #334155;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            --font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', 'Courier New', monospace;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--navy);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        a {
+            color: var(--teal-bright);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--white);
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--teal-bright);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--grey-mid);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 0;
+            transition: background-color 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        nav.scrolled {
+            background-color: rgba(2, 6, 23, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 12px 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4), 0 0 60px rgba(59, 130, 246, 0.05);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav-logo svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .nav-logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--grey-mid);
+            transition: color 0.2s ease;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links a:hover {
+            color: var(--teal-bright);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+            color: var(--white) !important;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s ease !important;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .nav-cta:hover {
+            background: var(--white) !important;
+            color: var(--navy) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.2) !important;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: var(--white);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-toggle.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 0 100px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .hero-text {
+            flex: 1;
+            animation: fadeInUp 0.8s ease both;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-text h1 .highlight {
+            background: linear-gradient(135deg, var(--teal-bright), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-tagline {
+            font-size: 1.375rem;
+            color: var(--grey-mid);
+            margin-bottom: 32px;
+            line-height: 1.6;
+            animation: fadeInUp 0.8s ease 0.15s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--white);
+            color: var(--navy);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.25);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 1.5px solid var(--grey-dark);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--teal-bright);
+            color: var(--teal-bright);
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            flex: 0 0 400px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-visual svg {
+            width: 100%;
+            height: auto;
+        }
+
+        .services {
+            background-color: var(--navy-light);
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .services-header .section-subtitle {
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(22, 32, 68, 0.8), rgba(22, 32, 68, 0.4));
+            border: 1px solid rgba(59, 130, 246, 0.08);
+            border-radius: 16px;
+            padding: 40px 32px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--teal-bright), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(59, 130, 246, 0.25);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 40px rgba(59, 130, 246, 0.06);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card.featured {
+            border-color: rgba(59, 130, 246, 0.3);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(22, 32, 68, 0.6));
+        }
+
+        .service-card.featured::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.08), transparent);
+            pointer-events: none;
+        }
+
+        .service-card.featured .service-badge {
+            display: inline-block;
+        }
+
+        .service-badge {
+            display: none;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            border-radius: 12px;
+        }
+
+        .service-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .service-card p {
+            font-size: 0.9375rem;
+            color: var(--grey-mid);
+            line-height: 1.7;
+        }
+
+        .contact {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        .contact-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .contact-content .section-subtitle {
+            margin: 0 auto 40px;
+        }
+
+        .contact-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            background: linear-gradient(135deg, rgba(22, 32, 68, 0.95), rgba(22, 32, 68, 0.7));
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 16px;
+            padding: 28px 40px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 12px 40px rgba(59, 130, 246, 0.12);
+        }
+
+        .contact-icon-circle {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(6, 182, 212, 0.1));
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon-circle svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .contact-info {
+            text-align: left;
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--teal-bright);
+            margin-bottom: 4px;
+        }
+
+        .contact-value {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .contact-value a {
+            color: var(--white);
+            transition: color 0.2s ease;
+        }
+
+        .contact-value a:hover {
+            color: var(--teal-bright);
+        }
+
+        footer {
+            border-top: 1px solid rgba(59, 130, 246, 0.08);
+            padding: 48px 0;
+            background-color: var(--navy);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-left svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .footer-left span {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--grey-mid);
+        }
+
+        .footer-center {
+            font-size: 0.8125rem;
+            color: var(--grey-dark);
+            text-align: center;
+        }
+
+        .footer-center a {
+            color: var(--grey-mid);
+            transition: color 0.2s ease;
+        }
+
+        .footer-center a:hover {
+            color: var(--teal-bright);
+        }
+
+        .footer-right {
+            font-size: 0.8125rem;
+            color: var(--grey-dark);
+        }
+
+        @media (max-width: 900px) {
+            .hero-text h1 {
+                font-size: 2.75rem;
+            }
+            .hero-visual {
+                flex: 0 0 280px;
+            }
+            .hero-content {
+                gap: 40px;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-visual {
+                flex: 0 0 auto;
+                width: 260px;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .hero-tagline {
+                font-size: 1.125rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: rgba(2, 6, 23, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 28px;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .mobile-toggle {
+                display: flex;
+            }
+            .contact-card {
+                flex-direction: column;
+                padding: 24px;
+            }
+            .contact-info {
+                text-align: center;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            section {
+                padding: 72px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav id="navbar">
+    <div class="container">
+        <a href="#" class="nav-logo">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="logo-grad-1" x1="0" y1="0" x2="40" y2="40">
+                        <stop offset="0%" stop-color="#3b82f6"/>
+                        <stop offset="100%" stop-color="#06b6d4"/>
+                    </linearGradient>
+                    <linearGradient id="logo-grad-2" x1="20" y1="2" x2="20" y2="38">
+                        <stop offset="0%" stop-color="#60a5fa"/>
+                        <stop offset="100%" stop-color="#2563eb"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="20" cy="8" r="4.5" fill="url(#logo-grad-1)"/>
+                <circle cx="8" cy="24" r="3.5" fill="url(#logo-grad-2)"/>
+                <circle cx="32" cy="24" r="3.5" fill="url(#logo-grad-1)"/>
+                <circle cx="20" cy="32" r="3" fill="url(#logo-grad-2)"/>
+                <line x1="20" y1="12.5" x2="20" y2="29" stroke="#3b82f6" stroke-width="1.8" opacity="0.7"/>
+                <line x1="18" y1="15" x2="10.5" y2="21.5" stroke="#60a5fa" stroke-width="1.5" opacity="0.5"/>
+                <line x1="22" y1="15" x2="29.5" y2="21.5" stroke="#06b6d4" stroke-width="1.5" opacity="0.5"/>
+                <line x1="16" y1="25" x2="18" y2="30" stroke="#3b82f6" stroke-width="1.2" opacity="0.4"/>
+                <line x1="24" y1="25" x2="21.5" y2="30" stroke="#06b6d4" stroke-width="1.2" opacity="0.4"/>
+                <line x1="11.5" y1="24" x2="28.5" y2="24" stroke="#60a5fa" stroke-width="1" opacity="0.25"/>
+            </svg>
+            <span class="nav-logo-text">Toboria</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="mailto:director@toboria.co.uk" class="nav-cta">Get in Touch</a></li>
+        </ul>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</nav>
+
+<section class="hero" id="hero">
+    <div class="hero-bg">
+        <svg viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <radialGradient id="glow1" cx="25%" cy="35%" r="45%">
+                    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.08"/>
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="glow2" cx="75%" cy="55%" r="40%">
+                    <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.05"/>
+                    <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="glow3" cx="50%" cy="80%" r="35%">
+                    <stop offset="0%" stop-color="#2563eb" stop-opacity="0.04"/>
+                    <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <rect width="1440" height="900" fill="var(--navy)"/>
+            <rect width="1440" height="900" fill="url(#glow1)"/>
+            <rect width="1440" height="900" fill="url(#glow2)"/>
+            <rect width="1440" height="900" fill="url(#glow3)"/>
+            <circle cx="200" cy="150" r="1.5" fill="#3b82f6" opacity="0.4">
+                <animate attributeName="opacity" values="0.2;0.6;0.2" dur="4s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="500" cy="80" r="1" fill="#60a5fa" opacity="0.3">
+                <animate attributeName="opacity" values="0.15;0.5;0.15" dur="5s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="900" cy="200" r="1.5" fill="#3b82f6" opacity="0.35">
+                <animate attributeName="opacity" values="0.2;0.55;0.2" dur="3.5s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="1200" cy="100" r="1" fill="#06b6d4" opacity="0.25">
+                <animate attributeName="opacity" values="0.1;0.4;0.1" dur="4.5s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="350" cy="400" r="1.2" fill="#60a5fa" opacity="0.2">
+                <animate attributeName="opacity" values="0.1;0.35;0.1" dur="6s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="1100" cy="450" r="1.5" fill="#3b82f6" opacity="0.25">
+                <animate attributeName="opacity" values="0.15;0.45;0.15" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="700" cy="600" r="1" fill="#06b6d4" opacity="0.2">
+                <animate attributeName="opacity" values="0.1;0.35;0.1" dur="5.5s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="1300" cy="700" r="1.5" fill="#3b82f6" opacity="0.25">
+                <animate attributeName="opacity" values="0.15;0.4;0.15" dur="4s" repeatCount="indefinite"/>
+            </circle>
+            <line x1="200" y1="150" x2="500" y2="80" stroke="#3b82f6" stroke-width="0.5" opacity="0.1"/>
+            <line x1="500" y1="80" x2="900" y2="200" stroke="#60a5fa" stroke-width="0.5" opacity="0.08"/>
+            <line x1="900" y1="200" x2="1200" y2="100" stroke="#3b82f6" stroke-width="0.5" opacity="0.09"/>
+            <line x1="350" y1="400" x2="1100" y2="450" stroke="#06b6d4" stroke-width="0.5" opacity="0.06"/>
+            <line x1="700" y1="600" x2="1300" y2="700" stroke="#3b82f6" stroke-width="0.5" opacity="0.07"/>
+            <line x1="200" y1="150" x2="350" y2="400" stroke="#60a5fa" stroke-width="0.5" opacity="0.06"/>
+            <line x1="1100" y1="450" x2="1200" y2="100" stroke="#3b82f6" stroke-width="0.5" opacity="0.07"/>
+            <g opacity="0.025">
+                <line x1="0" y1="225" x2="1440" y2="225" stroke="var(--white)" stroke-width="0.5"/>
+                <line x1="0" y1="450" x2="1440" y2="450" stroke="var(--white)" stroke-width="0.5"/>
+                <line x1="0" y1="675" x2="1440" y2="675" stroke="var(--white)" stroke-width="0.5"/>
+                <line x1="360" y1="0" x2="360" y2="900" stroke="var(--white)" stroke-width="0.5"/>
+                <line x1="720" y1="0" x2="720" y2="900" stroke="var(--white)" stroke-width="0.5"/>
+                <line x1="1080" y1="0" x2="1080" y2="900" stroke="var(--white)" stroke-width="0.5"/>
+            </g>
+        </svg>
+    </div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>AI Consultancy<br/>&amp; <span class="highlight">Research</span></h1>
+                <p class="hero-tagline">Toboria Ltd is a UK-based company specialising in AI consultancy, research, and software engineering&nbsp;&mdash;&nbsp;turning cutting-edge intelligence into real-world solutions.</p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary">Get in Touch</a>
+                    <a href="#services" class="btn btn-secondary">Our Services</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="200" cy="200" r="32" fill="var(--navy-mid)" stroke="#3b82f6" stroke-width="1.5"/>
+                    <circle cx="200" cy="200" r="20" fill="url(#neural-grad)" opacity="0.9"/>
+                    <circle cx="200" cy="80" r="18" fill="var(--navy-mid)" stroke="#3b82f6" stroke-width="1" opacity="0.8"/>
+                    <circle cx="200" cy="80" r="10" fill="#60a5fa" opacity="0.5"/>
+                    <circle cx="318" cy="145" r="18" fill="var(--navy-mid)" stroke="#3b82f6" stroke-width="1" opacity="0.8"/>
+                    <circle cx="318" cy="145" r="10" fill="#06b6d4" opacity="0.5"/>
+                    <circle cx="318" cy="255" r="18" fill="var(--navy-mid)" stroke="#3b82f6" stroke-width="1" opacity="0.8"/>
+                    <circle cx="318" cy="255" r="10" fill="#60a5fa" opacity="0.5"/>
+                    <circle cx="200" cy="320" r="18" fill="var(--navy-mid)" stroke="#06b6d4" stroke-width="1" opacity="0.8"/>
+                    <circle cx="200" cy="320" r="10" fill="#3b82f6" opacity="0.5"/>
+                    <circle cx="82" cy="255" r="18" fill="var(--navy-mid)" stroke="#3b82f6" stroke-width="1" opacity="0.8"/>
+                    <circle cx="82" cy="255" r="10" fill="#60a5fa" opacity="0.5"/>
+                    <circle cx="82" cy="145" r="18" fill="var(--navy-mid)" stroke="#06b6d4" stroke-width="1" opacity="0.8"/>
+                    <circle cx="82" cy="145" r="10" fill="#3b82f6" opacity="0.5"/>
+                    <line x1="200" y1="98" x2="200" y2="168" stroke="#3b82f6" stroke-width="1" opacity="0.35"/>
+                    <line x1="300" y1="155" x2="230" y2="188" stroke="#3b82f6" stroke-width="1" opacity="0.35"/>
+                    <line x1="300" y1="245" x2="230" y2="212" stroke="#06b6d4" stroke-width="1" opacity="0.3"/>
+                    <line x1="200" y1="302" x2="200" y2="232" stroke="#3b82f6" stroke-width="1" opacity="0.35"/>
+                    <line x1="100" y1="245" x2="170" y2="212" stroke="#60a5fa" stroke-width="1" opacity="0.3"/>
+                    <line x1="100" y1="155" x2="170" y2="188" stroke="#3b82f6" stroke-width="1" opacity="0.35"/>
+                    <line x1="200" y1="80" x2="318" y2="145" stroke="#60a5fa" stroke-width="0.5" opacity="0.2"/>
+                    <line x1="318" y1="145" x2="318" y2="255" stroke="#3b82f6" stroke-width="0.5" opacity="0.18"/>
+                    <line x1="318" y1="255" x2="200" y2="320" stroke="#06b6d4" stroke-width="0.5" opacity="0.2"/>
+                    <line x1="200" y1="320" x2="82" y2="255" stroke="#3b82f6" stroke-width="0.5" opacity="0.18"/>
+                    <line x1="82" y1="255" x2="82" y2="145" stroke="#60a5fa" stroke-width="0.5" opacity="0.2"/>
+                    <line x1="82" y1="145" x2="200" y2="80" stroke="#3b82f6" stroke-width="0.5" opacity="0.18"/>
+                    <circle cx="200" cy="200" r="140" stroke="#3b82f6" stroke-width="0.5" opacity="0.08" stroke-dasharray="4 8"/>
+                    <circle cx="200" cy="200" r="105" stroke="#06b6d4" stroke-width="0.3" opacity="0.06" stroke-dasharray="2 6"/>
+                    <circle cx="140" cy="110" r="2" fill="#60a5fa" opacity="0.5">
+                        <animate attributeName="opacity" values="0.25;0.7;0.25" dur="3s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="280" cy="310" r="2" fill="#3b82f6" opacity="0.35">
+                        <animate attributeName="opacity" values="0.2;0.55;0.2" dur="4s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="330" cy="190" r="1.5" fill="#06b6d4" opacity="0.4">
+                        <animate attributeName="opacity" values="0.15;0.5;0.15" dur="3.5s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="70" cy="200" r="1.5" fill="#60a5fa" opacity="0.35">
+                        <animate attributeName="opacity" values="0.2;0.55;0.2" dur="4.5s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="160" cy="350" r="1" fill="#3b82f6" opacity="0.3">
+                        <animate attributeName="opacity" values="0.15;0.4;0.15" dur="5s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="340" cy="80" r="1" fill="#06b6d4" opacity="0.3">
+                        <animate attributeName="opacity" values="0.1;0.35;0.1" dur="3.8s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="200" cy="200" r="32" stroke="#3b82f6" stroke-width="1" fill="none" opacity="0.5">
+                        <animate attributeName="r" values="32;60;32" dur="3s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="0.5;0;0.5" dur="3s" repeatCount="indefinite"/>
+                    </circle>
+                    <defs>
+                        <radialGradient id="neural-grad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.95"/>
+                            <stop offset="100%" stop-color="#2563eb" stop-opacity="0.65"/>
+                        </radialGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="services" id="services">
+    <div class="container">
+        <div class="services-header reveal">
+            <div class="section-label">What We Do</div>
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">We combine deep expertise in artificial intelligence with rigorous software engineering to deliver solutions that matter.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2C14 2 18 6 18 10C18 12.21 16.21 14 14 14C11.79 14 10 12.21 10 10C10 6 14 2 14 2Z" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 14C6 14 8 16 8 18C8 19.1 7.1 20 6 20C4.9 20 4 19.1 4 18C4 16 6 14 6 14Z" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M22 14C22 14 24 16 24 18C24 19.1 23.1 20 22 20C20.9 20 20 19.1 20 18C20 16 22 14 22 14Z" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 22L14 18L19 22" stroke="#06b6d4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="12" y="20" width="4" height="6" rx="0.5" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3>AI Consultancy</h3>
+                <p>Strategic guidance on integrating AI into your business. From feasibility assessments to implementation roadmaps, we help you make informed decisions about where and how AI adds value.</p>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">
+                    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="14" cy="14" r="10" stroke="#60a5fa" stroke-width="1.5"/>
+                        <circle cx="14" cy="14" r="5" stroke="#06b6d4" stroke-width="1.5"/>
+                        <circle cx="14" cy="14" r="1.5" fill="#3b82f6"/>
+                        <line x1="14" y1="4" x2="14" y2="7" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round"/>
+                        <line x1="14" y1="21" x2="14" y2="24" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round"/>
+                        <line x1="4" y1="14" x2="7" y2="14" stroke="#06b6d4" stroke-width="1.5" stroke-linecap="round"/>
+                        <line x1="21" y1="14" x2="24" y2="14" stroke="#06b6d4" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3>AI Research</h3>
+                <p>Exploring the frontiers of artificial intelligence. We conduct rigorous research into novel techniques, publish findings, and translate academic advances into practical capabilities.</p>
+            </div>
+            <div class="service-card featured reveal">
+                <span class="service-badge">Specialism</span>
+                <div class="service-icon">
+                    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 4H8C6.89543 4 6 4.89543 6 6V22C6 23.1046 6.89543 24 8 24H20C21.1046 24 22 23.1046 22 22V16" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M11 10H17M11 14H14" stroke="#06b6d4" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M19 4L17 6L21 10L23 8L19 4Z" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17 6L13 10L12 12L14 11L18 7" stroke="#06b6d4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3>Software Engineering</h3>
+                <p>Robust, scalable software is at the heart of everything we do. Our engineering specialism ensures that AI solutions aren't just theoretically sound&nbsp;&mdash;&nbsp;they're production-ready, maintainable, and performant.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="contact-bg">
+        <svg viewBox="0 0 1440 500" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <radialGradient id="contact-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.06"/>
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <rect width="1440" height="500" fill="url(#contact-glow)"/>
+            <circle cx="300" cy="100" r="80" stroke="#3b82f6" stroke-width="0.5" fill="none" opacity="0.06"/>
+            <circle cx="1140" cy="400" r="120" stroke="#06b6d4" stroke-width="0.5" fill="none" opacity="0.05"/>
+            <circle cx="720" cy="250" r="200" stroke="#3b82f6" stroke-width="0.5" fill="none" opacity="0.04"/>
+        </svg>
+    </div>
+    <div class="container">
+        <div class="contact-content reveal">
+            <div class="section-label">Get in Touch</div>
+            <h2 class="section-title">Let's Work Together</h2>
+            <p class="section-subtitle">Whether you're exploring AI opportunities, need research expertise, or want to build production-grade AI systems&nbsp;&mdash;&nbsp;we'd love to hear from you.</p>
+            <div class="contact-card">
+                <div class="contact-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="4" width="20" height="16" rx="2" stroke="#60a5fa" stroke-width="1.5"/>
+                        <path d="M2 7L12 13L22 7" stroke="#06b6d4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value"><a href="mailto:director@toboria.co.uk">director@toboria.co.uk</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-left">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="footer-logo-grad-1" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#3b82f6"/>
+                            <stop offset="100%" stop-color="#06b6d4"/>
+                        </linearGradient>
+                        <linearGradient id="footer-logo-grad-2" x1="20" y1="2" x2="20" y2="38">
+                            <stop offset="0%" stop-color="#60a5fa"/>
+                            <stop offset="100%" stop-color="#2563eb"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="20" cy="8" r="4.5" fill="url(#footer-logo-grad-1)"/>
+                    <circle cx="8" cy="24" r="3.5" fill="url(#footer-logo-grad-2)"/>
+                    <circle cx="32" cy="24" r="3.5" fill="url(#footer-logo-grad-1)"/>
+                    <circle cx="20" cy="32" r="3" fill="url(#footer-logo-grad-2)"/>
+                    <line x1="20" y1="12.5" x2="20" y2="29" stroke="#3b82f6" stroke-width="1.8" opacity="0.7"/>
+                    <line x1="18" y1="15" x2="10.5" y2="21.5" stroke="#60a5fa" stroke-width="1.5" opacity="0.5"/>
+                    <line x1="22" y1="15" x2="29.5" y2="21.5" stroke="#06b6d4" stroke-width="1.5" opacity="0.5"/>
+                </svg>
+                <span>Toboria Ltd</span>
+            </div>
+            <div class="footer-center">
+                Registered in England &amp; Wales &mdash; Company No. <a href="https://find-and-update.company-information.service.gov.uk/company/13259978" target="_blank" rel="noopener noreferrer">13259978</a>
+            </div>
+            <div class="footer-right">
+                &copy; 2026 Toboria Ltd. All rights reserved.
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const navbar = document.getElementById('navbar');
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 40) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    mobileToggle.addEventListener('click', function() {
+        mobileToggle.classList.toggle('active');
+        navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+            mobileToggle.classList.remove('active');
+            navLinks.classList.remove('open');
+        });
+    });
+
+    var reveals = document.querySelectorAll('.reveal');
+    var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.15 });
+
+    reveals.forEach(function(el) {
+        observer.observe(el);
+    });
+</script>
+
+</body>
+</html>
